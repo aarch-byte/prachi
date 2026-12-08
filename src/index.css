@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Noto Sans Kannada", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Kannada", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Kannada", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --sanmati-canvas: #FBF9F5;
+  --sanmati-white: #FFFFFF;
+  --sanmati-sage: #E7F0EC;
+  --sanmati-slate-deep: #122B24;
+  --sanmati-forest: #14532D;
+  --sanmati-forest-hover: #0E3D21;
+  --sanmati-aqua: #0D7490;
+  --sanmati-aqua-soft: #E0F2F6;
+  --sanmati-clay: #C88A5B;
+  --sanmati-ink: #1C1917;
+  --sanmati-muted: #57534E;
+  --sanmati-border: #E5E0D6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--sanmati-ink);
+    background-color: var(--sanmati-canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--sanmati-forest);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes waterline-drift {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-2.5%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes gentle-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-waterline {
+  animation: waterline-drift 9s ease-in-out infinite;
+}
+
+.animate-clinical-ripple {
+  animation: gentle-ripple 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.service-card-revealer {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card-revealer--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (pointer: fine) and (hover: hover) {
+  html.has-medical-cursor,
+  html.has-medical-cursor body,
+  html.has-medical-cursor a,
+  html.has-medical-cursor button,
+  html.has-medical-cursor [role="button"],
+  html.has-medical-cursor label {
+    cursor: none !important;
+  }
+
+  html.has-medical-cursor input[type="text"],
+  html.has-medical-cursor input[type="tel"],
+  html.has-medical-cursor input[type="email"],
+  html.has-medical-cursor input[type="search"],
+  html.has-medical-cursor input[type="url"],
+  html.has-medical-cursor input[type="password"],
+  html.has-medical-cursor input[type="number"],
+  html.has-medical-cursor textarea {
+    cursor: text !important;
+  }
+
+  html.has-medical-cursor select {
+    cursor: pointer !important;
+  }
+}
+
+@keyframes medical-cursor-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.15);
+    opacity: 0;
+  }
+}
+
+.medical-cursor-pulse {
+  width: 28px;
+  height: 28px;
+  border-width: 1.5px;
+  border-style: solid;
+  animation: medical-cursor-ripple 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-waterline,
+  .animate-clinical-ripple {
+    animation: none !important;
+  }
+  .service-card-revealer {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+}
